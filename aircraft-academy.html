@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Aircraft Academy | Flight Academy</title>
+<style>
+:root{--bg:#0b1220;--panel:#172338;--panel2:#20314a;--gold:#e8c27a;--text:#f5f5f5;--muted:#aab7c9;--line:#30415a;--green:#62c99a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Arial}
+header{padding:30px 20px;background:linear-gradient(120deg,#401b32,#172338);border-bottom:1px solid var(--line)}
+header h1{margin:0;color:var(--gold);font-size:30px}
+header p{color:var(--muted);margin-bottom:0}
+main{max-width:1100px;margin:auto;padding:20px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 14px;cursor:pointer}
+button.active,button:hover{background:#62412c;border-color:var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+h2,h3{color:var(--gold)}
+small,.muted{color:var(--muted)}
+input[type=search]{width:100%;padding:13px;border-radius:9px;border:1px solid var(--line);background:#101a2b;color:white}
+.lesson{border-top:1px solid var(--line);padding:15px 0}
+.lesson h3{margin-bottom:5px}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{margin-top:7px;accent-color:var(--green)}
+.diagram{background:#f1f5f9;border-radius:12px;padding:12px;overflow:auto}
+.diagram svg{width:100%;height:auto;min-width:280px}
+.tab{display:none}.tab.active{display:block}
+.progress{height:10px;background:#30415a;border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--green)}
+.tag{color:var(--green);font-size:13px}
+footer{padding:25px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <small>FLIGHT ACADEMY • BEGINNER TO ADVANCED THEORY</small>
+ <h1>✈ Aircraft Academy</h1>
+ <p>Understand the aircraft, its major parts, cockpit instruments and systems.</p>
+</header>
+<main>
+ <div class="card">
+  <b>Your learning progress</b>
+  <p id="progressText" class="muted">0 lessons completed</p>
+  <div class="progress"><div id="progressBar"></div></div>
+ </div>
+ <nav>
+  <button class="active" onclick="tab('anatomy',this)">Aircraft Anatomy</button>
+  <button onclick="tab('cockpit',this)">Cockpit Academy</button>
+  <button onclick="tab('systems',this)">Aircraft Systems</button>
+  <button onclick="tab('principles',this)">Flight Principles</button>
+  <button onclick="tab('quiz',this)">Knowledge Quiz</button>
+ </nav>
+
+ <section id="anatomy" class="tab active">
+  <div class="card">
+   <h2>01 — Aircraft Anatomy</h2>
+   <p>Learn the major structural parts of an aeroplane and understand what each part does.</p>
+   <div class="diagram">
+    <svg viewBox="0 0 760 330" role="img" aria-label="Simplified top view of an aircraft with labelled components">
+     <g fill="#b8cce0" stroke="#18324c" stroke-width="3">
+      <path d="M365 20 Q380 5 395 20 L410 230 Q405 270 380 305 Q355 270 350 230Z"/>
+      <path d="M355 125 L105 185 L95 205 L355 175Z"/>
+      <path d="M405 125 L655 185 L665 205 L405 175Z"/>
+      <path d="M355 235 L250 280 L245 292 L360 265Z"/>
+      <path d="M405 235 L510 280 L515 292 L400 265Z"/>
+      <path d="M365 65 L330 95 L430 95 L395 65Z"/>
+     </g>
+     <g fill="#10243a" font-size="15" font-weight="bold">
+      <text x="415" y="35">Nose</text>
+      <text x="30" y="170">Left wing</text>
+      <text x="575" y="170">Right wing</text>
+      <text x="275" y="315">Tail / Empennage</text>
+      <text x="420" y="245">Fuselage</text>
+     </g>
+    </svg>
+   </div>
+   <small>Simplified educational top view — not an aircraft maintenance drawing.</small>
+  </div>
+  <div id="anatomyLessons"></div>
+ </section>
+
+ <section id="cockpit" class="tab">
+  <div class="card">
+   <h2>02 — Cockpit Academy</h2>
+   <p>The cockpit is where pilots monitor aircraft information and interact with aircraft controls.</p>
+   <div class="diagram">
+    <svg viewBox="0 0 700 270" role="img" aria-label="Simplified cockpit instrument panel illustration">
+     <rect x="20" y="20" width="660" height="225" rx="20" fill="#263b52"/>
+     <g fill="#102033" stroke="#e8c27a" stroke-width="3">
+      <rect x="55" y="55" width="130" height="90" rx="8"/>
+      <rect x="205" y="55" width="130" height="90" rx="8"/>
+      <rect x="355" y="55" width="130" height="90" rx="8"/>
+      <rect x="505" y="55" width="130" height="90" rx="8"/>
+      <rect x="120" y="165" width="460" height="50" rx="8"/>
+     </g>
+     <g fill="#f5f5f5" font-size="16" text-anchor="middle">
+      <text x="120" y="105">PFD</text>
+      <text x="270" y="105">ND</text>
+      <text x="420" y="105">Engine</text>
+      <text x="570" y="105">Systems</text>
+      <text x="350" y="196">Control panel (illustrative)</text>
+     </g>
+    </svg>
+   </div>
+   <small>Conceptual layout only. Actual cockpit layouts vary by aircraft type.</small>
+  </div>
+  <div id="cockpitLessons"></div>
+ </section>
+
+ <section id="systems" class="tab">
+  <div class="card">
+   <h2>03 — Aircraft Systems</h2>
+   <p>Learn the purpose and basic theory of the systems found on modern aircraft.</p>
+  </div>
+  <div id="systemLessons"></div>
+ </section>
+
+ <section id="principles" class="tab">
+  <div class="card">
+   <h2>04 — Principles of Flight</h2>
+   <p>Understand how aerodynamic forces and aircraft design relate to flight.</p>
+  </div>
+  <div id="principleLessons"></div>
+ </section>
+
+ <section id="quiz" class="tab">
+  <div class="card">
+   <h2>05 — Knowledge Quiz</h2>
+   <p>Test your understanding. Select one answer for each question.</p>
+   <div id="quizArea"></div>
+   <button onclick="gradeQuiz()">Check my answers</button>
+   <h3 id="quizResult"></h3>
+  </div>
+ </section>
+
+ <div class="card">
+  <h3>Important learning boundary</h3>
+  <p class="muted">This academy teaches general aviation theory. It is not an aircraft operating manual, maintenance manual, approved simulator or flight-training course. Real aircraft operation and maintenance require approved training, supervision and current aircraft-specific documentation.</p>
+ </div>
+</main>
+<footer>Flight Academy • Aircraft Academy • Educational edition</footer>
+
+<script>
+const groups={
+anatomy:[
+["Fuselage","The main body of an aircraft. It houses the cockpit, cabin, cargo areas and structural connections."],
+["Wings","The wings generate most of the aerodynamic lift on a conventional aeroplane. Their design affects performance and stability."],
+["Empennage","The tail assembly. It commonly includes the horizontal and vertical stabilising surfaces."],
+["Horizontal stabiliser","A tail surface that contributes to longitudinal stability."],
+["Vertical stabiliser","A vertical tail surface that contributes to directional stability."],
+["Ailerons","Movable wing control surfaces primarily associated with roll control."],
+["Elevator","A movable tail control surface primarily associated with pitch control."],
+["Rudder","A movable vertical-tail control surface primarily associated with yaw control."],
+["Flaps","High-lift devices that change wing characteristics, particularly during lower-speed flight."],
+["Slats","Leading-edge devices that can help the wing operate at higher angles of attack."],
+["Landing gear","The structure that supports an aircraft while on the ground and during landing."],
+["Engine nacelle","A housing or enclosure associated with an engine installation."],
+["Winglets","Wingtip devices designed to influence wingtip airflow and reduce induced drag in suitable designs."]
+],
+cockpit:[
+["Primary Flight Display (PFD)","A modern display that combines important flight information such as attitude, altitude, airspeed and heading."],
+["Navigation Display (ND)","Displays navigation information, route presentation and selected traffic or weather information depending on equipment."],
+["Altimeter","Indicates altitude derived from atmospheric pressure and a selected pressure setting."],
+["Airspeed indicator","Indicates airspeed information derived from the pitot-static system."],
+["Vertical speed indicator","Shows the rate of climb or descent based on changes in static pressure."],
+["Attitude indicator","Shows aircraft pitch and bank attitude relative to a reference horizon."],
+["Heading indicator","Displays directional information. Modern systems may use electronic heading references."],
+["Compass","A magnetic instrument that indicates direction relative to magnetic north."],
+["Engine indications","Present selected engine information such as temperature, pressure and rotational speed."],
+["Communication panels","Provide interfaces for selecting and monitoring communication systems."],
+["Warning and alert systems","Inform flight crew about detected conditions requiring attention."],
+["Flight management system","Supports navigation and performance-related flight information according to its approved functions."]
+],
+systems:[
+["Powerplant","Produces the propulsive force needed by the aircraft. Different aircraft use piston, turboprop or turbine engines."],
+["Electrical system","Provides electrical power for aircraft equipment, lighting, instruments and other systems."],
+["Hydraulic system","Uses pressurised fluid to transmit power to selected aircraft systems."],
+["Fuel system","Stores and supplies fuel to the powerplant within the aircraft's designed architecture."],
+["Pneumatic system","Uses compressed air for selected aircraft functions, depending on aircraft design."],
+["Pressurisation","Helps maintain a suitable cabin pressure environment at altitude in pressurised aircraft."],
+["Air conditioning","Regulates cabin temperature and air distribution."],
+["Ice and rain protection","Aircraft design may include systems to reduce or manage icing and rain-related effects."],
+["Fire protection","Includes detection and protection features designed for specific aircraft areas."],
+["Flight control system","Connects pilot control inputs to aircraft control surfaces, mechanically or through electronic systems."],
+["Landing gear system","Supports the aircraft on the ground and includes design-specific extension and retraction systems."],
+["Oxygen system","Provides oxygen for specific occupants and situations according to aircraft design and certification."]
+],
+principles:[
+["The four forces","Lift, weight, thrust and drag are the four commonly taught forces used to explain aircraft motion."],
+["Lift","The aerodynamic force component perpendicular to the relative airflow."],
+["Weight","The force associated with gravitational attraction acting on the aircraft's mass."],
+["Thrust","The propulsive force produced by an engine or propulsion system."],
+["Drag","The aerodynamic force component that opposes motion through the air."],
+["Aerofoil","A shaped surface designed to produce aerodynamic forces when moving relative to air."],
+["Angle of attack","The angle between an aerofoil reference chord and the relative airflow."],
+["Stability","The tendency of an aircraft to respond to disturbances in its flight condition."],
+["Control axes","Aircraft motion is commonly described around the longitudinal, lateral and vertical axes."],
+["Bernoulli and Newton","Both pressure distribution and changes in airflow momentum help explain aerodynamic lift."]
+]
+};
+const questions=[
+["Which part generates most lift on a conventional aeroplane?",["Fuselage","Wings","Landing gear"],1],
+["Which control surface primarily controls roll?",["Ailerons","Rudder","Elevator"],0],
+["Which instrument displays altitude?",["Altimeter","Compass","Ammeter"],0],
+["What is the main purpose of the fuselage?",["Store only fuel","Form the main aircraft body","Generate all lift"],1],
+["Which force opposes motion through the air?",["Thrust","Lift","Drag"],2],
+["What does a hydraulic system use to transmit power?",["Pressurised fluid","Radio waves","Fuel vapour"],0],
+["What does PFD stand for?",["Primary Flight Display","Pilot Fuel Device","Pressure Flow Detector"],0],
+["Which tail surface contributes to directional stability?",["Vertical stabiliser","Flap","Aileron"],0],
+["What does an altimeter use to derive altitude?",["Atmospheric pressure","Engine sound","Tyre pressure"],0],
+["What is the purpose of cabin pressurisation?",["Maintain cabin pressure environment","Increase wing area","Control navigation"],0]
+];
+function tab(id,button){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+}
+function renderGroup(id,data){
+ const done=JSON.parse(localStorage.getItem("aircraftDone")||"[]");
+ document.getElementById(id+"Lessons").innerHTML=data.map((item,i)=>{
+ const key=id+"-"+i;
+ return `<div class="card lesson"><span class="tag">LESSON ${i+1}</span><h3>${item[0]}</h3><p>${item[1]}</p><label class="check"><input type="checkbox" ${done.includes(key)?"checked":""} onchange="toggleDone('${key}',this.checked)"> Mark this lesson complete</label></div>`;
+ }).join("");
+}
+function toggleDone(key,checked){
+ let done=JSON.parse(localStorage.getItem("aircraftDone")||"[]");
+ done=checked?[...new Set([...done,key])]:done.filter(x=>x!==key);
+ localStorage.setItem("aircraftDone",JSON.stringify(done));
+ updateProgress();
+}
+function updateProgress(){
+ const total=Object.values(groups).reduce((n,a)=>n+a.length,0);
+ const done=JSON.parse(localStorage.getItem("aircraftDone")||"[]").length;
+ document.getElementById("progressText").textContent=done+" of "+total+" lessons completed";
+ document.getElementById("progressBar").style.width=(done/total*100)+"%";
+}
+function gradeQuiz(){
+ let score=0;
+ questions.forEach((q,i)=>{
+ const chosen=document.querySelector('input[name="q'+i+'"]:checked');
+ if(chosen&&Number(chosen.value)===q[2])score++;
+ });
+ document.getElementById("quizResult").textContent="Your score: "+score+" / "+questions.length;
+}
+document.getElementById("quizArea").innerHTML=questions.map((q,i)=>
+ `<div class="lesson"><b>${i+1}. ${q[0]}</b>`+
+ q[1].map((a,j)=>`<label class="check"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join("")+
+ `</div>`
+).join("");
+renderGroup("anatomy",groups.anatomy);
+renderGroup("cockpit",groups.cockpit);
+renderGroup("systems",groups.systems);
+renderGroup("principles",groups.principles);
+updateProgress();
+</script>
+</body>
+</html>
